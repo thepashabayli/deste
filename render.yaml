@@ -1,0 +1,20 @@
+# Render reads this file and sets the app up. It asks you for the values marked sync: false.
+services:
+  - type: web
+    name: deste
+    runtime: node
+    region: frankfurt
+    # Free sleeps after 15 minutes without visitors. Move to a paid plan before inviting real groups.
+    plan: free
+    # Keep one copy running. Live updates and rate limits are held in its memory.
+    numInstances: 1
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: START_CODE, sync: false }
+      - { key: CONTACT, sync: false }
+      - { key: ADMIN_KEY, generateValue: true }
